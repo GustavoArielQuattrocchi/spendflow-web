@@ -73,6 +73,16 @@ export const Copy = {
     emptyHistory: 'Todavía no anotaron nada. ¡Sumá el primer gasto!',
     confirmReset: '¿Empezar un reto nuevo?',
     confirmResetBody: 'Vas a borrar la meta y todos los gastos. No hay vuelta atrás.',
+    resetModalTitle: 'Terminar o cambiar de reto',
+    resetModalIntroMulti: 'Hay varias personas en este reto. Elegí qué querés hacer.',
+    resetModalIntroSolo: 'Se borran la meta y todos los gastos de este código.',
+    resetForEveryone: 'Vaciar el reto para todos',
+    resetForEveryoneDesc:
+      'Borra meta y gastos en la nube. Quienes usen el mismo código van a ver el reto vacío y pueden empezar otro.',
+    startNewAlone: 'Solo yo: reto nuevo (código nuevo)',
+    startNewAloneDesc:
+      'Te damos un código distinto. El reto anterior sigue intacto para el resto; en tu celu arrancás en blanco.',
+    resetAria: 'Empezar reto nuevo',
     cancel: 'Mejor no',
     reset: 'Sí, empezar de cero',
     expenseDeleted: 'Gasto borrado del historial',

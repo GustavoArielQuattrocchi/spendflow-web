@@ -7,6 +7,7 @@ import { BudgetOverview } from '@/components/personal/BudgetOverview';
 import { BudgetSetup } from '@/components/personal/BudgetSetup';
 import { ExpenseList } from '@/components/personal/ExpenseList';
 import { PersonalOnboarding } from '@/components/personal/PersonalOnboarding';
+import { PersonalResetModal } from '@/components/personal/PersonalResetModal';
 import { PersonalSyncModal } from '@/components/personal/PersonalSyncModal';
 import { QuickExpenseForm } from '@/components/personal/QuickExpenseForm';
 import { Copy } from '@/constants/copy';
@@ -18,6 +19,7 @@ export function PersonalScreen() {
   const personal = usePersonal();
   const [editing, setEditing] = useState(false);
   const [syncModalOpen, setSyncModalOpen] = useState(false);
+  const [resetModalOpen, setResetModalOpen] = useState(false);
   const snack = useSnackbar();
 
   const handleCreateReto = async (input: {
@@ -65,15 +67,16 @@ export function PersonalScreen() {
     snack.show(Copy.personal.expenseDeleted);
   };
 
-  const confirmReset = () => {
-    const ok = window.confirm(
-      `${Copy.personal.confirmReset}\n\n${Copy.personal.confirmResetBody}`,
-    );
-    if (!ok) return;
-    void personal.resetAll().then(() => {
-      setEditing(false);
-      snack.show('Listo, empezamos de cero 🌱');
-    });
+  const handleResetForEveryone = async () => {
+    await personal.resetAll();
+    setEditing(false);
+    snack.show('Reto vaciado. Podés crear uno nuevo 🌱');
+  };
+
+  const handleStartFreshAlone = () => {
+    personal.startFreshPersonalRoom();
+    setEditing(false);
+    snack.show('Tenés un código nuevo: reto en blanco. Invitá de nuevo si querés 🎯');
   };
 
   const handleSwitchRoom = (code: string) => {
@@ -162,8 +165,8 @@ export function PersonalScreen() {
           <button
             type="button"
             className="icon-btn"
-            onClick={confirmReset}
-            aria-label="Empezar reto nuevo"
+            onClick={() => setResetModalOpen(true)}
+            aria-label={Copy.personal.resetAria}
           >
             <RotateCcw size={18} />
           </button>
@@ -211,6 +214,14 @@ export function PersonalScreen() {
           </>
         )}
       </main>
+
+      <PersonalResetModal
+        open={resetModalOpen}
+        memberCount={personal.members.length}
+        onClose={() => setResetModalOpen(false)}
+        onResetForEveryone={handleResetForEveryone}
+        onStartFreshAlone={handleStartFreshAlone}
+      />
 
       <PersonalSyncModal
         open={syncModalOpen}

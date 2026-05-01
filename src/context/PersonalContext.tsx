@@ -15,7 +15,7 @@ import {
   setPersonalRoomCode,
 } from '@/services/device';
 import { isFirebaseConfigured } from '@/services/firebase';
-import { createSyncEngine, type SyncEngine } from '@/services/sync';
+import { createSyncEngine, generateRoomCode, type SyncEngine } from '@/services/sync';
 import { DEFAULT_CURRENCY, isCurrency, type Currency } from '@/types/currency';
 import type {
   DailyBreakdown,
@@ -68,6 +68,8 @@ type PersonalContextValue = PersonalState & {
   addExpense: (amount: number, reason: string, payerId?: string) => Promise<void>;
   removeExpense: (id: string) => Promise<void>;
   resetAll: () => Promise<void>;
+  /** Nuevo código personal: no modifica el doc anterior; el resto sigue con su reto. */
+  startFreshPersonalRoom: () => void;
   switchToRoom: (code: string) => void;
   addMember: (name: string) => Promise<void>;
   removeMember: (memberId: string) => Promise<void>;
@@ -366,6 +368,12 @@ export function PersonalProvider({ children }: PropsWithChildren) {
     });
   }, [persist]);
 
+  const startFreshPersonalRoom = useCallback(() => {
+    const next = generateRoomCode(8);
+    setPersonalRoomCode(next);
+    setRoomCode(next);
+  }, []);
+
   const switchToRoom = useCallback((code: string) => {
     if (!code) return;
     setPersonalRoomCode(code);
@@ -472,6 +480,7 @@ export function PersonalProvider({ children }: PropsWithChildren) {
     addExpense,
     removeExpense,
     resetAll,
+    startFreshPersonalRoom,
     switchToRoom,
     addMember,
     removeMember,
