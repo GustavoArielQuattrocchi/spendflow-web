@@ -1,0 +1,49 @@
+// SpendFlow — reglas de seguridad Firestore
+//
+// Modelo: "share by code" (estilo Splitwise / Trello / Google Doc compartido por link).
+// El acceso a un documento se da por conocer su ID (que es un código aleatorio de 8+ chars).
+// Cualquiera con el código puede leer y escribir el doc; quien no lo conoce no puede
+// enumerar la colección ni acceder a documentos vecinos.
+//
+// Trade-off: simple, sin auth, suficiente para una app casual de gastos. Los códigos
+// aleatorios de 8 chars del alfabeto sin ambigüedades dan ~10^12 combinaciones —
+// brute force inviable. Si en el futuro querés más seguridad, podés agregar Firebase
+// Auth y restringir las escrituras a UIDs presentes en el array `members` del doc.
+//
+// Pegá este archivo en: Firebase Console → Firestore Database → Rules → Publish.
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Validaciones genéricas que aplicamos a cualquier doc.
+    function isValidDoc() {
+      return request.resource.data.keys().hasAll(['updatedAt'])
+          && request.resource.data.updatedAt is number
+          // Tope de tamaño defensivo (evita DoS por payload gigante): 256 KB
+          && request.resource.size() < 256 * 1024;
+    }
+
+    // Reto personal — un doc por usuario, ID = código personal del dispositivo.
+    match /personalRooms/{roomCode} {
+      allow read: if roomCode.size() >= 6 && roomCode.size() <= 16;
+      allow create, update: if roomCode.size() >= 6 && roomCode.size() <= 16
+                            && isValidDoc();
+      allow delete: if false; // los usuarios no borran docs por ahora
+    }
+
+    // Grupos compartidos — un doc por grupo, ID = código del grupo.
+    match /sharedRooms/{roomCode} {
+      allow read: if roomCode.size() >= 6 && roomCode.size() <= 16;
+      allow create, update: if roomCode.size() >= 6 && roomCode.size() <= 16
+                            && isValidDoc();
+      allow delete: if false;
+    }
+
+    // Cualquier otra ruta queda cerrada por default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

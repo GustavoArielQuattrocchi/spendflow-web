@@ -1,0 +1,123 @@
+/* SpendFlow Design Tokens
+ * Paleta vibrante: Indigo (foco/acción), Emerald (éxito/dinero), Rose (alertas/gastos).
+ * Bordes redondeados generosos y sombras suaves para sensación moderna.
+ */
+
+:root {
+  /* Indigo */
+  --indigo-50: #eef2ff;
+  --indigo-100: #e0e7ff;
+  --indigo-200: #c7d2fe;
+  --indigo-400: #818cf8;
+  --indigo-500: #6366f1;
+  --indigo-600: #4f46e5;
+  --indigo-700: #4338ca;
+
+  /* Emerald */
+  --emerald-50: #ecfdf5;
+  --emerald-100: #d1fae5;
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+  --emerald-700: #047857;
+
+  /* Rose */
+  --rose-50: #fff1f2;
+  --rose-100: #ffe4e6;
+  --rose-400: #fb7185;
+  --rose-500: #f43f5e;
+  --rose-600: #e11d48;
+  --rose-700: #be123c;
+
+  /* Amber */
+  --amber-400: #fbbf24;
+  --amber-500: #f59e0b;
+
+  /* Neutral */
+  --neutral-0: #ffffff;
+  --neutral-50: #fafafb;
+  --neutral-100: #f4f4f6;
+  --neutral-200: #e5e7eb;
+  --neutral-300: #d1d5db;
+  --neutral-400: #9ca3af;
+  --neutral-500: #6b7280;
+  --neutral-600: #4b5563;
+  --neutral-700: #374151;
+  --neutral-800: #1f2937;
+  --neutral-900: #0f172a;
+
+  /* Theme — light por defecto */
+  --color-primary: var(--indigo-600);
+  --color-on-primary: var(--neutral-0);
+  --color-primary-container: var(--indigo-100);
+  --color-on-primary-container: var(--indigo-700);
+  --color-secondary: var(--emerald-600);
+  --color-secondary-container: var(--emerald-100);
+  --color-on-secondary-container: var(--emerald-700);
+  --color-tertiary: var(--rose-500);
+  --color-tertiary-container: var(--rose-100);
+  --color-on-tertiary-container: var(--rose-700);
+  --color-error: var(--rose-600);
+  --color-background: var(--neutral-50);
+  --color-on-background: var(--neutral-900);
+  --color-surface: var(--neutral-0);
+  --color-on-surface: var(--neutral-800);
+  --color-surface-variant: var(--neutral-100);
+  --color-on-surface-variant: var(--neutral-600);
+  --color-outline: var(--neutral-300);
+  --color-outline-variant: var(--neutral-200);
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-xxl: 32px;
+
+  /* Radius */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 8px 18px -4px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-soft: 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+
+  /* Tipografía */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+
+  /* Layout */
+  --max-app-width: 480px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: var(--indigo-400);
+    --color-on-primary: var(--neutral-900);
+    --color-primary-container: var(--indigo-700);
+    --color-on-primary-container: var(--indigo-100);
+    --color-secondary: var(--emerald-400);
+    --color-secondary-container: var(--emerald-700);
+    --color-on-secondary-container: var(--emerald-100);
+    --color-tertiary: var(--rose-400);
+    --color-tertiary-container: var(--rose-700);
+    --color-on-tertiary-container: var(--rose-100);
+    --color-error: var(--rose-400);
+    --color-background: #0b1020;
+    --color-on-background: var(--neutral-50);
+    --color-surface: #111733;
+    --color-on-surface: var(--neutral-50);
+    --color-surface-variant: #1b2347;
+    --color-on-surface-variant: var(--neutral-300);
+    --color-outline: var(--neutral-600);
+    --color-outline-variant: var(--neutral-700);
+  }
+}

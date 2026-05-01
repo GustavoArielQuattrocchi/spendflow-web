@@ -1,0 +1,409 @@
+/* Reset y base mobile-first.
+ * 100dvh para usar el alto real del viewport (sin la URL bar de Safari iOS).
+ * Toda la app está pensada para ancho mobile (<= 480px) y crece hasta un cómodo cap en desktop.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-on-background);
+  background: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+  touch-action: manipulation;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 16px; /* evita zoom en iOS */
+  color: inherit;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* App shell — el contenedor lleno del viewport, centrado en desktop. */
+.app-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--max-app-width);
+  margin: 0 auto;
+  background: var(--color-background);
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+@media (min-width: 600px) {
+  .app-shell {
+    box-shadow: var(--shadow-card);
+  }
+}
+
+/* Pantalla con scroll interno y safe areas. */
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-top: calc(var(--safe-top) + var(--space-lg));
+  padding-bottom: calc(var(--safe-bottom) + var(--space-xxl));
+  padding-left: var(--space-xl);
+  padding-right: var(--space-xl);
+  gap: var(--space-lg);
+}
+
+.screen--centered {
+  justify-content: center;
+  align-items: center;
+}
+
+/* Header con back button. */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xl);
+  padding-top: calc(var(--safe-top) + var(--space-md));
+  background: var(--color-background);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-header__title {
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--color-on-background);
+  flex: 1;
+  text-align: center;
+  margin: 0 var(--space-md);
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-variant);
+  color: var(--color-on-surface-variant);
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+  background: var(--color-outline-variant);
+}
+
+/* Card genérico */
+.card {
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  box-shadow: var(--shadow-soft);
+}
+
+.card__title {
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--color-on-background);
+  margin: 0;
+}
+
+.card__subtitle {
+  color: var(--color-on-surface-variant);
+  margin: 0;
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.card__icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.muted {
+  color: var(--color-on-surface-variant);
+}
+
+/* Form fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: var(--space-md);
+}
+
+.field__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  margin-left: var(--space-md);
+}
+
+.field__input-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  padding: 0 var(--space-md);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.field__input-wrap:focus-within {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.field__input-wrap--error {
+  border-color: var(--color-error);
+}
+
+.field__affix {
+  color: var(--color-on-surface-variant);
+  font-weight: 600;
+  margin-right: var(--space-xs);
+}
+
+.field__input {
+  flex: 1;
+  height: 48px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--color-on-background);
+}
+
+.field__input::placeholder {
+  color: var(--color-outline);
+}
+
+.field__error {
+  color: var(--color-error);
+  font-size: 12px;
+  margin-left: var(--space-md);
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 14px;
+  transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.15s ease;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn--text {
+  background: transparent;
+  color: var(--color-on-surface-variant);
+}
+
+.btn--outlined {
+  background: transparent;
+  border: 1.5px solid var(--color-outline);
+  color: var(--color-on-background);
+}
+
+.btn--full {
+  width: 100%;
+}
+
+/* Chips para montos rápidos */
+.chip {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-outline);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-on-background);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:active {
+  background: var(--color-surface-variant);
+  border-color: var(--color-primary);
+}
+
+/* Snackbar */
+.snackbar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + var(--space-xl));
+  transform: translateX(-50%);
+  background: var(--color-on-background);
+  color: var(--color-background);
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  z-index: 100;
+  font-size: 14px;
+  font-weight: 600;
+  max-width: calc(100% - var(--space-xl) * 2);
+  animation: snackbar-in 0.25s ease;
+}
+
+@keyframes snackbar-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Loading spinner */
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-outline-variant);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Progress bar */
+.progress {
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.progress__fill {
+  height: 100%;
+  background: #ffffff;
+  border-radius: var(--radius-pill);
+  transition: width 0.4s ease;
+}
+
+/* Modal genérico (camera scanner, dialogs) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: var(--space-lg);
+}
+
+.modal {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  max-width: 100%;
+  width: 100%;
+  max-height: calc(100dvh - var(--space-xl) * 2);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
