@@ -147,6 +147,20 @@ npm run preview    # servir el build con SW activo
 npx tsc -b         # solo type-check
 ```
 
+## GitHub + Vercel (deploy automático)
+
+1. **GitHub:** creá un repo vacío (sin README ni `.gitignore` para evitar conflictos), por ejemplo `spendflow-web`.
+2. En la carpeta del proyecto:
+   ```bash
+   git remote add origin https://github.com/TU_USUARIO/spendflow-web.git
+   git push -u origin master
+   ```
+   Si tu rama por defecto es `main`, usá `git branch -M main` antes del push.
+3. **Vercel:** en [vercel.com](https://vercel.com) → tu proyecto **SpendFlow** (o importá el repo nuevo) → **Settings → Git** → **Connect Git Repository** → elegí el repo de GitHub y la rama.
+4. Cada `git push` a esa rama dispara un build y deploy. El `vercel.json` del repo ya define framework Vite, output `dist` y rewrites para el SPA.
+
+**Variables de entorno en Vercel:** Settings → Environment Variables → copiá las mismas claves que en `.env.example` (`VITE_FIREBASE_*`). Podés usar también `npm run vercel:env` desde tu máquina si ya tenés `.env.local` y el CLI linkeado.
+
 ## Privacidad
 
 - **Sin Firebase configurado**: 100% local. Los datos nunca salen del dispositivo.
